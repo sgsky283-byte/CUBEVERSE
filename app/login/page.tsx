@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";\nimport type { FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, LoaderCircle, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -25,7 +25,7 @@ export default function LoginPage() {
           setMessage("Username must be 3–24 characters: letters, numbers, underscores.");
           return;
         }
-        const { data, error } = await supabase.auth.signUp({ email: email.trim(), password });
+        const { error } = await supabase.auth.signUp({\n          email: email.trim(),\n          password,\n          options: { data: { username: cleanUsername, display_name: username.trim() } },\n        });
         if (error) throw error;
         if (data.user && data.session) {
           const { error: profileError } = await supabase.from("profiles").insert({
