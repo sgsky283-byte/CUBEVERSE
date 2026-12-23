@@ -35,8 +35,8 @@ const records: CubingRecord[] = [
 ];
 
 const events = [
-  {tag:"ONLINE · OPEN",name:"CUBEVERSE Global Open",date:"JAN 18 — JAN 25, 2027",desc:"Your next solve could put you on the map.",mode:"Online",icon:"🌐"},
-  {tag:"COMMUNITY · LIVE",name:"Winter Cube Meetup",date:"FEB 07, 2027",desc:"Meet cubers, share ideas, and race the clock.",mode:"Community",icon:"✦"},
+  {tag:"ONLINE · OPEN",name:"CUBEVERSE Global Open",date:"SCHEDULE TO BE ANNOUNCED",desc:"Your next solve could put you on the map.",mode:"Online",icon:"🌐"},
+  {tag:"COMMUNITY · LIVE",name:"Winter Cube Meetup",date:"DATE TO BE ANNOUNCED",desc:"Meet cubers, share ideas, and race the clock.",mode:"Community",icon:"✦"},
 ];
 
 function CubeMark({large=false}:{large?:boolean}) {
@@ -61,7 +61,7 @@ export default function Home() {
       <nav className={menu?"nav nav-open":"nav"}>
         <a href="#rankings" onClick={()=>setMenu(false)}>Rankings</a><a href="#events" onClick={()=>setMenu(false)}>Competitions</a><a href="#community" onClick={()=>setMenu(false)}>Community</a><a href="#about" onClick={()=>setMenu(false)}>About</a>
       </nav>
-      <div className="header-actions"><button className="signin" onClick={()=>setShowSubmit(true)}>Sign in <ArrowUpRight size={15}/></button><button className="menu-btn" aria-label="Toggle navigation" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div>
+      <div className="header-actions"><a className="signin" href="/login">Sign in <ArrowUpRight size={15}/></a><button className="menu-btn" aria-label="Toggle navigation" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div>
     </header>
 
     <section className="hero">
@@ -92,7 +92,7 @@ export default function Home() {
 
     <section className="section events-section" id="events"><div className="section-heading"><div><div className="eyebrow">MAKE YOUR NEXT MOVE</div><h2>UP NEXT IN THE <span>VERSE.</span></h2><p>Find your next challenge and take your place on the start line.</p></div><span className="coming-soon">EVENTS PREVIEW</span></div><div className="event-grid">{events.map((e,i)=><article className="event-card" key={e.name}><div className="event-top"><span>{e.tag}</span><b>{e.icon}</b></div><h3>{e.name}</h3><p>{e.desc}</p><div className="event-meta"><span><CalendarDays size={14}/>{e.date}</span><span><Globe2 size={14}/>{e.mode}</span></div><button onClick={()=>setShowSubmit(true)}>Event details <ArrowUpRight size={15}/></button></article>)}</div></section>
 
-    <section className="community-cta" id="community"><div className="cta-glow"/><div className="eyebrow"><span className="live-dot"/> YOUR JOURNEY STARTS HERE</div><h2>READY TO ENTER<br/><span>THE VERSE?</span></h2><p>Every legend starts with a first turn. Make yours count.</p><button className="primary-btn" onClick={()=>setShowSubmit(true)}>Join the community <ArrowUpRight size={17}/></button><CubeMark/></section>
+    <section className="community-cta" id="community"><div className="cta-glow"/><div className="eyebrow"><span className="live-dot"/> YOUR JOURNEY STARTS HERE</div><h2>READY TO ENTER<br/><span>THE VERSE?</span></h2><p>Every legend starts with a first turn. Make yours count.</p><a className="primary-btn" href="/login">Join the community <ArrowUpRight size={17}/></a><CubeMark/></section>
 
     <footer><a className="brand footer-brand" href="#"><CubeMark/><span>CUBE<span className="brand-accent">VERSE</span><small>THE UNIVERSE OF SPEEDCUBING</small></span></a><span>Independent community platform · Not affiliated with the WCA.</span><div><a href="#about">About</a><a href="#events">Events</a><a href="https://github.com/sgsky283-byte/CUBEVERSE" target="_blank" rel="noreferrer"><Github size={14}/> Source</a></div><small>© 2026 CUBEVERSE. Built for the love of the cube.</small></footer>
 
