@@ -29,7 +29,7 @@ export default function LoginPage() {
         const { error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { data: { username: cleanUsername, display_name: username.trim() } },
+          options: { data: { username: cleanUsername, display_name: username.trim() }, emailRedirectTo: `${window.location.origin}/auth/callback` },
         });
         if (error) throw error;
         setMessage("Account request received. Check your email to confirm your address.");
