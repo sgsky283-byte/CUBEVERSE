@@ -1,0 +1,84 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowUpRight, ChevronDown, ChevronRight, Globe2, Menu, Search, ShieldCheck,
+  Sparkles, Trophy, Users, X, Zap, Play, Medal, Clock3, CalendarDays,
+  Layers3, CircleHelp, Github
+} from "lucide-react";
+
+type CubingRecord = { rank:number; name:string; country:string; event:string; average:string; single:string; verified:boolean; trend:string };
+const records: CubingRecord[] = [
+  {rank:1,name:"Max Park",country:"USA",event:"3×3×3",average:"4.05",single:"3.13",verified:true,trend:"−0.12"},
+  {rank:2,name:"Yiheng Wang",country:"CHN",event:"3×3×3",average:"4.09",single:"3.08",verified:true,trend:"−0.08"},
+  {rank:3,name:"Feliks Zemdegs",country:"AUS",event:"3×3×3",average:"4. ವೇ",single:"3.44",verified:true,trend:"+0.03"},
+  {rank:4,name:"Tymon Kolasiński",country:"POL",event:"3×3×3",average:"4.</4",single:"3.46",verified:true,trend:"−0.04"},
+  {rank:5,name:"Abolfazl Naseri",country:"IRI",event:"3×3×3",average:"8.00",single:"8.25",verified:false,trend:"—"},
+];
+
+const events = [
+  {tag:"ONLINE · OPEN",name:"CUBEVERSE Global Open",date:"JAN 18 — JAN 25, 2027",desc:"Your next solve could put you on the map.",mode:"Online",icon:"🌐"},
+  {tag:"COMMUNITY · LIVE",name:"Winter Cube Meetup",date:"FEB 07, 2027",desc:"Meet cubers, share ideas, and race the clock.",mode:"Community",icon:"✦"},
+];
+
+function CubeMark({large=false}:{large?:boolean}) {
+  return <div className={large?"cube-mark cube-mark-large":"cube-mark"} aria-hidden="true">
+    <span className="cube-face face-front"><i/><i/><i/><i/><i/><i/><i/><i/><i/></span>
+    <span className="cube-face face-right"><i/><i/><i/><i/><i/><i/><i/><i/><i/></span>
+    <span className="cube-face face-top"><i/><i/><i/><i/><i/><i/><i/><i/><i/></span>
+  </div>;
+}
+
+export default function Home() {
+  const [tab,setTab] = useState("3×3×3");
+  const [query,setQuery] = useState("");
+  const [menu,setMenu] = useState(false);
+  const [showSubmit,setShowSubmit] = useState(false);
+  const [showAll,setShowAll] = useState(false);
+  const filtered = useMemo(()=>records.filter(r=>r.event===tab && (r.name.toLowerCase().includes(query.toLowerCase()) || r.country.toLowerCase().includes(query.toLowerCase()))),[tab,query]);
+  return <main>
+    <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
+    <header className="topbar">
+      <a className="brand" href="#"><CubeMark/><span>CUBE<span className="brand-accent">VERSE</span><small>THE UNIVERSE OF SPEEDCUBING</small></span></a>
+      <nav className={menu?"nav nav-open":"nav"}>
+        <a href="#rankings" onClick={()=>setMenu(false)}>Rankings</a><a href="#events" onClick={()=>setMenu(false)}>Competitions</a><a href="#community" onClick={()=>setMenu(false)}>Community</a><a href="#about" onClick={()=>setMenu(false)}>About</a>
+      </nav>
+      <div className="header-actions"><button className="signin" onClick={()=>setShowSubmit(true)}>Sign in <ArrowUpRight size={15}/></button><button className="menu-btn" aria-label="Toggle navigation" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div>
+    </header>
+
+    <section className="hero">
+      <div className="hero-copy">
+        <div className="eyebrow"><span className="live-dot"/> A NEW DIMENSION OF SPEEDCUBING</div>
+        <h1>THE WORLD<br/>IS YOUR <span>PLAYGROUND.</span></h1>
+        <p className="hero-lede">One community. Every puzzle. Infinite possibilities.<br/>Compete, connect, and make your mark on the cube universe.</p>
+        <div className="hero-ctas"><a className="primary-btn" href="#rankings">Explore rankings <ArrowUpRight size={17}/></a><a className="text-btn" href="#events"><Play size={15}/> Discover competitions</a></div>
+        <div className="hero-proof"><div className="avatar-stack"><b>M</b><b>Y</b><b>F</b><b>+</b></div><span><strong>Built for every solver.</strong><br/>From first turn to world-class.</span></div>
+      </div>
+      <div className="hero-art"><div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/><div className="planet planet-a"/><div className="planet planet-b"/><div className="hero-cube-wrap"><CubeMark large/></div><div className="art-label label-top"><span>01 / 05</span><small>THE NEXT MOVE IS YOURS</small></div><div className="art-label label-bottom"><Sparkles size={14}/><span>BREAK YOUR LIMITS</span></div></div>
+      <div className="hero-scroll">SCROLL TO EXPLORE <span/></div>
+    </section>
+
+    <section className="stat-strip"><div><strong>∞</strong><span>WAYS TO IMPROVE</span></div><div><strong>1</strong><span>GLOBAL COMMUNITY</span></div><div><strong>ALL</strong><span>SKILL LEVELS WELCOME</span></div><div><strong>24/7</strong><span>YOUR CUBE JOURNEY</span></div></section>
+
+    <section className="section rankings" id="rankings">
+      <div className="section-heading"><div><div className="eyebrow">THE GLOBAL STAGE</div><h2>CHASE THE <span>TOP.</span></h2><p>Discover standout performances from across the cubing world.</p></div><a className="subtle-link" href="#about">How rankings work <ArrowUpRight size={15}/></a></div>
+      <div className="rank-card">
+        <div className="rank-toolbar"><div className="tabs">{["3×3×3","2×2×2","4×4×4","OH"].map(t=><button key={t} className={tab===t?"tab active":"tab"} onClick={()=>setTab(t)}>{t}</button>)}</div><label className="searchbox"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find a cuber..."/></label></div>
+        <div className="table-head"><span>RANK / CUBER</span><span>COUNTRY</span><span>AVERAGE</span><span>SINGLE</span><span>STATUS</span></div>
+        {filtered.length ? filtered.slice(0,showAll?10:5).map((r,i)=><div className="rank-row" key={r.name}><div className="rank-person"><b className={i===0?"gold-rank":""}>{r.rank.toString().padStart(2,"0")}</b><span className="person-avatar">{r.name.split(" ").map(s=>s[0]).join("").slice(0,2)}</span><strong>{r.name}</strong></div><span className="country">{r.country}</span><strong className="time">{r.average}</strong><span className="time muted-time">{r.single}</span><span className={r.verified?"status verified":"status pending"}>{r.verified?<ShieldCheck size={13}/>:<Clock3 size={13}/>} {r.verified?"WCA SOURCE":"UNVERIFIED DEMO"}</span></div>):<div className="empty-state">No matching cubers in this sample.</div>}
+        <div className="rank-footer"><span>Sample preview · Not an official live ranking</span><button onClick={()=>setShowAll(!showAll)}>{showAll?"Show less":"View leaderboard"} <ChevronRight size={15}/></button></div>
+      </div>
+    </section>
+
+    <section className="feature-band" id="about"><div className="feature-art"><div className="feature-ring"/><CubeMark large/><span className="floating-chip chip-one">SOLVE · SHARE · GROW</span><span className="floating-chip chip-two">YOUR NEXT PB STARTS HERE</span></div><div className="feature-copy"><div className="eyebrow">MORE THAN A LEADERBOARD</div><h2>BUILT AROUND<br/><span>YOUR PASSION.</span></h2><p>CUBEVERSE brings the speedcubing experience together: competitions, verified performances, learning, clubs, and a worldwide community — all in one place.</p><div className="feature-points"><div><Trophy/><span><b>Compete</b><small>Find events and challenge yourself.</small></span></div><div><Layers3/><span><b>Improve</b><small>Build skills with structured learning.</small></span></div><div><Users/><span><b>Connect</b><small>Meet cubers and local clubs.</small></span></div></div></div></section>
+
+    <section className="section events-section" id="events"><div className="section-heading"><div><div className="eyebrow">MAKE YOUR NEXT MOVE</div><h2>UP NEXT IN THE <span>VERSE.</span></h2><p>Find your next challenge and take your place on the start line.</p></div><span className="coming-soon">EVENTS PREVIEW</span></div><div className="event-grid">{events.map((e,i)=><article className="event-card" key={e.name}><div className="event-top"><span>{e.tag}</span><b>{e.icon}</b></div><h3>{e.name}</h3><p>{e.desc}</p><div className="event-meta"><span><CalendarDays size={14}/>{e.date}</span><span><Globe2 size={14}/>{e.mode}</span></div><button onClick={()=>setShowSubmit(true)}>Event details <ArrowUpRight size={15}/></button></article>)}</div></section>
+
+    <section className="community-cta" id="community"><div className="cta-glow"/><div className="eyebrow"><span className="live-dot"/> YOUR JOURNEY STARTS HERE</div><h2>READY TO ENTER<br/><span>THE VERSE?</span></h2><p>Every legend starts with a first turn. Make yours count.</p><button className="primary-btn" onClick={()=>setShowSubmit(true)}>Join the community <ArrowUpRight size={17}/></button><CubeMark/></section>
+
+    <footer><a className="brand footer-brand" href="#"><CubeMark/><span>CUBE<span className="brand-accent">VERSE</span><small>THE UNIVERSE OF SPEEDCUBING</small></span></a><span>Independent community platform · Not affiliated with the WCA.</span><div><a href="#about">About</a><a href="#events">Events</a><a href="https://github.com/sgsky283-byte/CUBEVERSE" target="_blank" rel="noreferrer"><Github size={14}/> Source</a></div><small>© 2026 CUBEVERSE. Built for the love of the cube.</small></footer>
+
+    <AnimatePresence>{showSubmit&&<motion.div className="modal-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setShowSubmit(false)}><motion.div className="modal" initial={{y:22,opacity:0}} animate={{y:0,opacity:1}} exit={{y:22,opacity:0}} onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setShowSubmit(false)}><X/></button><div className="eyebrow">COMING ONLINE SOON</div><h3>Your CUBEVERSE account</h3><p>Accounts, record submissions, and event registration will open when the platform backend is connected. This preview does not collect or store personal information.</p><button className="primary-btn" onClick={()=>setShowSubmit(false)}>Got it <ArrowUpRight size={16}/></button></motion.div></motion.div>}</AnimatePresence>
+  </main>;
+}
