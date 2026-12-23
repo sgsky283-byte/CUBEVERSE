@@ -42,7 +42,7 @@ export default function Home() {
     <header className="topbar">
       <a className="brand" href="#"><CubeMark/><span>CUBE<span className="brand-accent">VERSE</span><small>THE UNIVERSE OF SPEEDCUBING</small></span></a>
       <nav className={menu?"nav nav-open":"nav"}>
-        <a href="#rankings" onClick={()=>setMenu(false)}>Rankings</a><a href="#events" onClick={()=>setMenu(false)}>Competitions</a><a href="#community" onClick={()=>setMenu(false)}>Community</a><a href="#about" onClick={()=>setMenu(false)}>About</a>
+        <a href="#rankings" onClick={()=>setMenu(false)}>Rankings</a><a href="#events" onClick={()=>setMenu(false)}>Competitions</a><a href="#community" onClick={()=>setMenu(false)}>Community</a><a href="/portal" onClick={()=>setMenu(false)}>Platform</a><a href="#about" onClick={()=>setMenu(false)}>About</a>
       </nav>
       <div className="header-actions"><a className="signin" href="/login">Sign in <ArrowUpRight size={15}/></a><button className="menu-btn" aria-label="Toggle navigation" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div>
     </header>
