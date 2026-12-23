@@ -66,7 +66,7 @@ export default function LoginPage() {
         {message && <div className="auth-message" role="status">{message}</div>}
         <button className="primary-btn auth-submit" type="submit" disabled={busy || !configured}>{busy?<LoaderCircle className="spin" size={16}/>:null}{mode==="signup"?"Create account":"Sign in"}</button>
       </form>
-      <small className="auth-legal">By continuing, you agree to use CUBEVERSE respectfully. Do not submit another person's personal data or video without permission.</small>
+      <small className="auth-legal">By continuing, you agree to use CUBEVERSE respectfully. Do not submit another person&apos;s personal data or video without permission.</small>
     </section>
   </main>;
 }
