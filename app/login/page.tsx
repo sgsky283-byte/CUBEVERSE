@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";\nimport type { FormEvent } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, LoaderCircle, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -25,16 +26,12 @@ export default function LoginPage() {
           setMessage("Username must be 3–24 characters: letters, numbers, underscores.");
           return;
         }
-        const { error } = await supabase.auth.signUp({\n          email: email.trim(),\n          password,\n          options: { data: { username: cleanUsername, display_name: username.trim() } },\n        });
+        const { error } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: { data: { username: cleanUsername, display_name: username.trim() } },
+        });
         if (error) throw error;
-        if (data.user && data.session) {
-          const { error: profileError } = await supabase.from("profiles").insert({
-            id: data.user.id,
-            username: cleanUsername,
-            display_name: username.trim(),
-          });
-          if (profileError) throw profileError;
-        }
         setMessage("Account request received. Check your email to confirm your address.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
@@ -58,8 +55,8 @@ export default function LoginPage() {
       <h1>{mode === "signup" ? "CREATE YOUR ACCOUNT." : "WELCOME BACK."}</h1>
       <p>Join cubers around the world. Your account keeps your profile and competition journey together.</p>
       <div className="auth-switch">
-        <button className={mode === "signup" ? "selected" : ""} onClick={() => {setMode("signup");setMessage("");}}>Create account</button>
-        <button className={mode === "signin" ? "selected" : ""} onClick={() => {setMode("signin");setMessage("");}}>Sign in</button>
+        <button type="button" className={mode === "signup" ? "selected" : ""} onClick={() => {setMode("signup");setMessage("");}}>Create account</button>
+        <button type="button" className={mode === "signin" ? "selected" : ""} onClick={() => {setMode("signin");setMessage("");}}>Sign in</button>
       </div>
       <form onSubmit={submit}>
         {mode === "signup" && <label>Username<input value={username} onChange={e=>setUsername(e.target.value)} placeholder="cube_solver" minLength={3} maxLength={24} required autoComplete="username"/></label>}
