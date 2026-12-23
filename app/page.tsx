@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight, ChevronRight, Globe2, Menu, Search,
   Sparkles, Trophy, Users, X, Play, Clock3, CalendarDays,
-  Layers3, Github
+  Layers3, Github, ShieldCheck
 } from "lucide-react";
 
 type CubingRecord = { rank:number; name:string; country:string; event:string; average:string; single:string; verified:boolean; trend:string };
@@ -15,23 +15,6 @@ const records: CubingRecord[] = [
   {rank:3,name:"CubePilot",country:"DEU",event:"3×3×3",average:"7.03",single:"6.21",verified:false,trend:"—"},
   {rank:4,name:"SpeedNova",country:"BRA",event:"3×3×3",average:"8.26",single:"7.11",verified:false,trend:"—"},
   {rank:5,name:"Guest Cuber",country:"CAN",event:"3×3×3",average:"9.14",single:"8.02",verified:false,trend:"—"},
-];se client";
-
-import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowUpRight, ChevronRight, Globe2, Menu, Search,
-  Sparkles, Trophy, Users, X, Play, Clock3, CalendarDays,
-  Layers3, Github
-} from "lucide-react";
-
-type CubingRecord = { rank:number; name:string; country:string; event:string; average:string; single:string; verified:boolean; trend:string };
-const records: CubingRecord[] = [
-  {rank:1,name:"Max Park",country:"USA",event:"3×3×3",average:"4.05",single:"3.13",verified:true,trend:"−0.12"},
-  {rank:2,name:"Yiheng Wang",country:"CHN",event:"3×3×3",average:"4.09",single:"3.08",verified:true,trend:"−0.08"},
-  {rank:3,name:"Feliks Zemdegs",country:"AUS",event:"3×3×3",average:"4. ವೇ",single:"3.44",verified:true,trend:"+0.03"},
-  {rank:4,name:"Tymon Kolasiński",country:"POL",event:"3×3×3",average:"4.</4",single:"3.46",verified:true,trend:"−0.04"},
-  {rank:5,name:"Abolfazl Naseri",country:"IRI",event:"3×3×3",average:"8.00",single:"8.25",verified:false,trend:"—"},
 ];
 
 const events = [
