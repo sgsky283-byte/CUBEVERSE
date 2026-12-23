@@ -3,9 +3,26 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowUpRight, ChevronDown, ChevronRight, Globe2, Menu, Search, ShieldCheck,
-  Sparkles, Trophy, Users, X, Zap, Play, Medal, Clock3, CalendarDays,
-  Layers3, CircleHelp, Github
+  ArrowUpRight, ChevronRight, Globe2, Menu, Search,
+  Sparkles, Trophy, Users, X, Play, Clock3, CalendarDays,
+  Layers3, Github
+} from "lucide-react";
+
+type CubingRecord = { rank:number; name:string; country:string; event:string; average:string; single:string; verified:boolean; trend:string };
+const records: CubingRecord[] = [
+  {rank:1,name:"Nova Solver",country:"USA",event:"3×3×3",average:"5.42",single:"4.81",verified:false,trend:"—"},
+  {rank:2,name:"Orbit Cuber",country:"JPN",event:"3×3×3",average:"6.18",single:"5.37",verified:false,trend:"—"},
+  {rank:3,name:"CubePilot",country:"DEU",event:"3×3×3",average:"7.03",single:"6.21",verified:false,trend:"—"},
+  {rank:4,name:"SpeedNova",country:"BRA",event:"3×3×3",average:"8.26",single:"7.11",verified:false,trend:"—"},
+  {rank:5,name:"Guest Cuber",country:"CAN",event:"3×3×3",average:"9.14",single:"8.02",verified:false,trend:"—"},
+];se client";
+
+import { useMemo, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowUpRight, ChevronRight, Globe2, Menu, Search,
+  Sparkles, Trophy, Users, X, Play, Clock3, CalendarDays,
+  Layers3, Github
 } from "lucide-react";
 
 type CubingRecord = { rank:number; name:string; country:string; event:string; average:string; single:string; verified:boolean; trend:string };
@@ -66,7 +83,7 @@ export default function Home() {
       <div className="rank-card">
         <div className="rank-toolbar"><div className="tabs">{["3×3×3","2×2×2","4×4×4","OH"].map(t=><button key={t} className={tab===t?"tab active":"tab"} onClick={()=>setTab(t)}>{t}</button>)}</div><label className="searchbox"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find a cuber..."/></label></div>
         <div className="table-head"><span>RANK / CUBER</span><span>COUNTRY</span><span>AVERAGE</span><span>SINGLE</span><span>STATUS</span></div>
-        {filtered.length ? filtered.slice(0,showAll?10:5).map((r,i)=><div className="rank-row" key={r.name}><div className="rank-person"><b className={i===0?"gold-rank":""}>{r.rank.toString().padStart(2,"0")}</b><span className="person-avatar">{r.name.split(" ").map(s=>s[0]).join("").slice(0,2)}</span><strong>{r.name}</strong></div><span className="country">{r.country}</span><strong className="time">{r.average}</strong><span className="time muted-time">{r.single}</span><span className={r.verified?"status verified":"status pending"}>{r.verified?<ShieldCheck size={13}/>:<Clock3 size={13}/>} {r.verified?"WCA SOURCE":"UNVERIFIED DEMO"}</span></div>):<div className="empty-state">No matching cubers in this sample.</div>}
+        {filtered.length ? filtered.slice(0,showAll?10:5).map((r,i)=><div className="rank-row" key={r.name}><div className="rank-person"><b className={i===0?"gold-rank":""}>{r.rank.toString().padStart(2,"0")}</b><span className="person-avatar">{r.name.split(" ").map(s=>s[0]).join("").slice(0,2)}</span><strong>{r.name}</strong></div><span className="country">{r.country}</span><strong className="time">{r.average}</strong><span className="time muted-time">{r.single}</span><span className={r.verified?"status verified":"status pending"}>{r.verified?<ShieldCheck size={13}/>:<Clock3 size={13}/>} {r.verified?"VERIFIED":"SAMPLE DATA"}</span></div>):<div className="empty-state">No matching cubers in this sample.</div>}
         <div className="rank-footer"><span>Sample preview · Not an official live ranking</span><button onClick={()=>setShowAll(!showAll)}>{showAll?"Show less":"View leaderboard"} <ChevronRight size={15}/></button></div>
       </div>
     </section>
