@@ -90,3 +90,74 @@ create policy "Reviews are private to reviewer" on public.reviews for select to 
 -- IMPORTANT: reviewer/admin writes must be implemented via trusted server-side functions
 -- using the service role key. Never expose SUPABASE_SERVICE_ROLE_KEY in browser code.
 -- Keep official WCA results labelled with source='wca'; CUBEVERSE submissions are independent.
+
+-- Least-privilege Data API grants. RLS policies remain the row-level boundary.
+revoke update on public.profiles from authenticated;
+grant select on public.profiles to anon, authenticated;
+grant insert on public.profiles to authenticated;
+grant update (username, display_name, country_code, city, avatar_url, bio)
+  on public.profiles to authenticated;
+grant select on public.events to anon, authenticated;
+grant select on public.record_submissions to anon, authenticated;
+grant insert on public.record_submissions to authenticated;
+grant select, insert on public.competition_registrations to authenticated;
+grant select on public.reviews to authenticated;
+
+-- Create profile rows when an account is created. The submitted metadata is
+-- used only for display fields; authorization always comes from database roles.
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+
+create or replace function private.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  requested_username text;
+begin
+  requested_username := left(
+    regexp_replace(lower(coalesce(new.raw_user_meta_data ->> 'username', 'solver')), '[^a-z0-9_]', '', 'g'),
+    15
+  );
+  if requested_username = '' then
+    requested_username := 'solver';
+  end if;
+
+  insert into public.profiles (id, username, display_name)
+  values (
+    new.id,
+    requested_username || '_' || left(new.id::text, 8),
+    coalesce(nullif(new.raw_user_meta_data ->> 'display_name', ''), requested_username)
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+
+revoke all on function private.handle_new_user() from public, anon, authenticated;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function private.handle_new_user();
+
+-- Private evidence bucket: users can upload/read only within their own UUID folder.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('record-evidence', 'record-evidence', false, 52428800,
+        array['video/mp4', 'video/webm', 'video/quicktime'])
+on conflict (id) do nothing;
+
+create policy "Users upload their own evidence"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'record-evidence'
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+);
+
+create policy "Users read their own evidence"
+on storage.objects for select to authenticated
+using (
+  bucket_id = 'record-evidence'
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+);
