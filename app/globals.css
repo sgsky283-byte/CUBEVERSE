@@ -301,3 +301,15 @@ main>*{position:relative;z-index:1}
 @keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media(max-width:650px){.hero-hud{right:-2%;bottom:8%;transform:scale(.82);transform-origin:right bottom}.hero-art:after{width:350px;height:350px}.hero-art:before{width:250px;height:250px}}
 @media(prefers-reduced-motion:reduce){.hero-cube-wrap .cube-mark-large,.feature-art .cube-mark-large,.feature-ring,.hero-art:before,.hero-art:after,.planet,.floating-chip{animation:none!important}}
+
+/* Performance pass: fewer compositor-heavy effects on the homepage */
+.cosmic-particles{position:absolute!important;inset:0;overflow:hidden;pointer-events:none;z-index:1!important}
+.cosmic-particles i{position:absolute;display:block;border-radius:50%;background:#c8e8ff;box-shadow:0 0 7px rgba(100,181,255,.8);animation:particleTwinkle 3.2s ease-in-out infinite;}
+@keyframes particleTwinkle{0%,100%{opacity:.16;transform:scale(.75)}50%{opacity:.9;transform:scale(1.25)}}
+.ambient{filter:blur(70px);mix-blend-mode:normal}
+.ambient-one{width:420px;height:420px}
+.ambient-two{width:390px;height:390px}
+.stat-strip{backdrop-filter:none}
+.floating-chip{backdrop-filter:none}
+@media(max-width:650px){.cosmic-particles i:nth-child(n+11){display:none}.ambient{filter:blur(55px)}}
+@media(prefers-reduced-motion:reduce){.cosmic-particles i{animation:none;opacity:.45}}
