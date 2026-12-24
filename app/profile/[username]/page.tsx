@@ -6,7 +6,7 @@ export default async function Profile({params}:{params:Promise<{username:string}
  const [{data:p},{data:{user}}]=await Promise.all([s.from("profiles").select("id,username,display_name,country_code,city,bio,created_at").ilike("username",username).maybeSingle(),s.auth.getUser()]);
  if(!p)return <main className="platform-page"><h1>Cuber not found</h1><Link href="/rankings">Rankings</Link></main>;
  const {data}=await s.from("record_submissions").select("event_code,single_seconds,average_seconds,source,submitted_at").eq("user_id",p.id).eq("status","approved").order("submitted_at",{ascending:false});
- const records=(data||[]) as Result[];const singles=records.map(x=>Number(x.single_seconds)).filter(Number.isFinite);const averages=records.map(x=>Number(x.average_seconds)).filter(Number.isFinite);
+ const records=(data||[]) as Result[];const singles=records.filter(x=>x.single_seconds!==null).map(x=>Number(x.single_seconds)).filter(Number.isFinite);const averages=records.filter(x=>x.average_seconds!==null).map(x=>Number(x.average_seconds)).filter(Number.isFinite);
  const bestSingle=singles.length?Math.min(...singles):null;const bestAverage=averages.length?Math.min(...averages):null;const events=[...new Set(records.map(x=>x.event_code))];
  const badges=[...(records.length?[{name:"Verified solver",desc:"At least one approved result",icon:"✦"}]:[]),...(events.length>=3?[{name:"Event explorer",desc:"Verified results in 3+ events",icon:"◇"}]:[]),...(records.length>=5?[{name:"Record collector",desc:"Five or more approved results",icon:"★"}]:[]),...(records.some(x=>x.source==="wca")?[{name:"WCA history",desc:"Includes official WCA sourced results",icon:"◈"}]:[])];
  const isOwner=user?.id===p.id;
