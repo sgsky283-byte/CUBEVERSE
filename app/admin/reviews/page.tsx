@@ -18,16 +18,13 @@ export default function Reviews(){
     setBusy(r.id);
     const s=createClient();const {data:{user}}=await s.auth.getUser();if(!user){setBusy(null);return;}
     const note=notes[r.id]||null;const isVerified=status==="approved"&&!!verify[r.id];
-    const q=await s.from("record_submissions").update({
-      status,reviewer_id:user.id,review_note:note,reviewed_at:new Date().toISOString(),
-      location_status:isVerified?"verified":r.location_status,
-      location_review_note:isVerified?note:r.location_status==="pending"?note:null,
-      location_reviewed_by:isVerified?user.id:null,
-      location_reviewed_at:isVerified?new Date().toISOString():null
-    }).eq("id",r.id);
+    const q=await s.rpc("moderate_record_submission",{
+      p_submission_id:r.id,
+      p_decision:status,
+      p_notes:note,
+      p_verify_location:isVerified
+    });
     if(q.error){setMsg(q.error.message);setBusy(null);return;}
-    const review=await s.from("reviews").insert({submission_id:r.id,reviewer_id:user.id,decision:status,notes:note});
-    if(review.error)setMsg("Record decision saved; review history warning: "+review.error.message);
     setNotes(v=>({...v,[r.id]:""}));setVerify(v=>({...v,[r.id]:false}));await load();setBusy(null);
   }
   async function open(path:string){const {data,error}=await createClient().storage.from("record-evidence").createSignedUrl(path,300);if(error)setMsg(error.message);else window.open(data.signedUrl,"_blank","noopener,noreferrer");}
