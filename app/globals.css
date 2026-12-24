@@ -166,3 +166,21 @@ main>*{position:relative;z-index:1}
 @media(max-width:900px){.auth-layout{gap:30px}.auth-showcase h1{font-size:66px}.auth-cube-scene{height:260px}.auth-perks{gap:14px}.auth-perks small{font-size:8px}}
 @media(max-width:700px){.auth-universe{padding:20px 16px 35px}.auth-layout{grid-template-columns:1fr;max-width:480px;margin-top:23px;gap:8px}.auth-showcase{padding:5px 0 0}.auth-brandline{font-size:16px}.auth-brand-icon{width:33px;height:33px}.auth-brandline i{font-size:7px}.auth-kicker{margin-top:27px;font-size:8px}.auth-showcase h1{font-size:51px;letter-spacing:-3px;margin:14px 0 10px}.auth-intro{font-size:11px;line-height:1.8;margin:0}.auth-cube-scene{height:190px;margin:-1px 0 -7px;transform:scale(.75)}.auth-cube-caption{bottom:5px}.auth-cube-coordinate{top:8px}.auth-perks{display:none}.auth-panel-wrap{justify-self:stretch;max-width:none}.auth-panel{padding:23px 19px;border-radius:14px}.auth-panel-heading h2{font-size:20px}.auth-panel-sub{margin:12px 0 17px}.auth-form-new{gap:14px}.auth-panel-footer{margin-top:16px}.auth-legal-new{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.auth-stars,.auth-nebula,.auth-kicker span,.auth-showcase h1 em,.auth-orbit,.auth-cube{animation:none!important}}
+
+/* Profile, achievement and community details */
+.profile-hero{padding:clamp(22px,4vw,38px);background:radial-gradient(ellipse at 85% 15%,rgba(58,143,255,.17),transparent 42%),linear-gradient(145deg,rgba(18,30,57,.95),rgba(12,14,27,.96))}
+.profile-identity{display:flex;align-items:center;gap:18px;margin:20px 0}
+.profile-identity h1{margin:0 0 6px}
+.profile-avatar{width:64px;height:64px;flex:none;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#347fd0,#8065d9);box-shadow:0 10px 35px #397de544;font:700 28px 'Space Grotesk';color:white}
+.profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.profile-stats .platform-card{margin:0;padding:17px}
+.profile-stats strong{display:block;margin-top:8px;font:700 clamp(18px,3vw,26px) 'Space Grotesk';color:#d9eaff}
+.profile-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.profile-badge{display:flex;align-items:center;gap:14px;margin:0}
+.profile-badge>span{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#294e88,#56418e);color:#c6e8ff;font-size:21px}
+.profile-badge b{display:block;color:#e5e9ff;font:600 14px 'Space Grotesk'}
+.profile-badge small{margin-top:5px}
+.community-comments{margin:14px 0;padding:8px 13px;border-left:2px solid rgba(103,159,255,.35);background:rgba(5,11,26,.42);border-radius:0 8px 8px 0}
+.community-comments p{font-size:11px;margin:7px 0}
+.community-comments b{color:#d9e8ff}
+@media(max-width:620px){.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-badges{grid-template-columns:1fr}.profile-avatar{width:54px;height:54px;border-radius:15px}.profile-identity{gap:12px}}
