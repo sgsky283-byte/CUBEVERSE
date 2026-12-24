@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, LoaderCircle, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { ensureProfile } from "@/lib/supabase/ensure-profile";
 
 export default function LoginPage() {
   const [mode, setMode] = useState<"signin" | "signup">("signup");
@@ -26,16 +27,38 @@ export default function LoginPage() {
           setMessage("Username must be 3–24 characters: letters, numbers, underscores.");
           return;
         }
+
+        const { data: existing, error: lookupError } = await supabase
+          .from("profiles")
+          .select("id")
+          .eq("username", cleanUsername)
+          .maybeSingle();
+        if (lookupError) throw lookupError;
+        if (existing) {
+          setMessage("That username is already taken. Please choose another one.");
+          return;
+        }
+
         const { error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { data: { username: cleanUsername, display_name: username.trim() }, emailRedirectTo: `${window.location.origin}/auth/callback` },
+          options: {
+            data: { username: cleanUsername, display_name: username.trim() },
+            emailRedirectTo: `${window.location.origin}/auth/callback`,
+          },
         });
         if (error) throw error;
         setMessage("Account request received. Check your email to confirm your address.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
+
+        const { data: userData, error: userError } = await supabase.auth.getUser();
+        if (userError) throw userError;
+        if (userData.user) {
+          const { error: profileError } = await ensureProfile(supabase, userData.user);
+          if (profileError) throw profileError;
+        }
         window.location.assign("/");
       }
     } catch (error) {
