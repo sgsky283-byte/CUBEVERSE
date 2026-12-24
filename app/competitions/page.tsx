@@ -12,10 +12,10 @@ export default function Events(){
     if(error){setMsg(error.message);return;}
     const cards=await Promise.all((data||[]).map(async(e:E)=>{
       const [count,rounds]=await Promise.all([
-        s.from("competition_registrations").select("id",{count:"exact",head:true}).eq("competition_id",e.id),
+        s.rpc("get_competition_registration_count",{p_competition_id:e.id}),
         s.from("event_rounds").select("id,event_id,round_number,name,event_code,status,starts_at").eq("event_id",e.id).order("round_number")
       ]);
-      return {...e,registered:count.count||0,rounds:(rounds.data||[]) as Round[]};
+      return {...e,registered:count.data||0,rounds:(rounds.data||[]) as Round[]};
     }));
     setItems(cards);setMsg(cards.length?"":"No published competitions yet.");
   }
