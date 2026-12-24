@@ -184,3 +184,18 @@ main>*{position:relative;z-index:1}
 .community-comments p{font-size:11px;margin:7px 0}
 .community-comments b{color:#d9e8ff}
 @media(max-width:620px){.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-badges{grid-template-columns:1fr}.profile-avatar{width:54px;height:54px;border-radius:15px}.profile-identity{gap:12px}}
+
+/* League standings and cubing practice tools */
+.league-table{width:100%;overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:8px}
+.league-table-head,.league-table-row{display:grid;grid-template-columns:minmax(150px,1fr) 75px 65px auto;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(113,169,255,.1);font-size:11px;min-width:430px}
+.league-table-head{color:#8196b7;font:700 8px 'Space Grotesk';letter-spacing:1.2px}
+.league-table-row:last-child{border-bottom:0}
+.league-table-row>b{color:#d8eaff;font:700 13px 'Space Grotesk'}
+.league-score-edit{display:flex;align-items:center;gap:5px}
+.league-score-edit input{width:54px;padding:7px;border:1px solid var(--line);border-radius:5px;background:#080d1b;color:#fff}
+.league-score-edit button{padding:7px 9px}
+.timer-card{text-align:center;padding:clamp(22px,5vw,45px);background:radial-gradient(ellipse at 50% 20%,rgba(45,126,230,.2),transparent 58%),linear-gradient(145deg,#101d36,#0c1022)}
+.timer-display{font:700 clamp(54px,12vw,92px)/1.1 'Space Grotesk';letter-spacing:-3px;color:#e5f4ff;text-shadow:0 0 36px rgba(67,156,255,.28);font-variant-numeric:tabular-nums;margin:24px 0}
+.timer-actions{justify-content:center}
+.scramble-text{font:600 clamp(17px,3vw,24px)/1.9 'Space Grotesk';letter-spacing:1.2px;color:#d9eaff;word-spacing:8px;padding:18px 0}
+@media(max-width:600px){.league-table-head,.league-table-row{padding:10px;gap:8px}.timer-display{letter-spacing:-2px}.scramble-text{word-spacing:3px}}
