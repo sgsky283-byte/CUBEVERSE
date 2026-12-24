@@ -45,3 +45,8 @@ Use the Next.js preset and set the two public Supabase environment variables. Au
 
 ## 40-stage roadmap
 See [docs/ROADMAP_40_STAGES.md](docs/ROADMAP_40_STAGES.md) for the staged build and release rules.
+
+
+## Platform verification
+
+The account, record submission, rankings, moderation, competitions, clubs, learning, notifications, and portal routes are implemented. Production build verification is tracked through GitHub Actions; deployment status is checked separately in Vercel. WCA results are not represented as CUBEVERSE records.
