@@ -24,7 +24,9 @@ export async function GET(request:NextRequest){
       readJson("/version.json")
     ]);
     const items=(ranking.items||[]) as WcaRankItem[];
-    const top=items.slice(0,30);
+    const requestedLimit=Number(params.get("limit")||30);
+    const limit=Number.isFinite(requestedLimit)?Math.min(30,Math.max(1,Math.floor(requestedLimit))):30;
+    const top=items.slice(0,limit);
     const people=await Promise.all(top.map(async item=>{
       try{
         const person=await readJson("/persons/"+encodeURIComponent(item.personId)+".json") as WcaPerson;
