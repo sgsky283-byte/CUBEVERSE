@@ -32,14 +32,14 @@ export default function Reviews(){
   }
   async function open(path:string){const {data,error}=await createClient().storage.from("record-evidence").createSignedUrl(path,300);if(error)setMsg(error.message);else window.open(data.signedUrl,"_blank","noopener,noreferrer");}
   return <main className="platform-page"><Link href="/portal">← Platform</Link><div className="eyebrow">TRUST & MODERATION</div><h1>Record review queue</h1><p>{msg}</p>
-    {ok&&rows.map(r=><article className="platform-card" key={r.id}>
-      <h2>{r.event_code} · {r.profiles?.display_name||r.profiles?.username||"Cuber"}</h2>
+    {ok&&rows.map(r=>{const profile=Array.isArray(r.profiles)?r.profiles[0]:r.profiles;return <article className="platform-card" key={r.id}>
+      <h2>{r.event_code} · {profile?.display_name||profile?.username||"Cuber"}</h2>
       <p>Single: {r.single_seconds??"—"}s · Average: {r.average_seconds??"—"}s</p>
       <p>Claimed location: {[r.city,r.province,r.country_code].filter(Boolean).join(" · ")||"Not supplied"} · Location: {r.location_status}</p>
       <button onClick={()=>open(r.evidence_url)}>Open private video</button>
       <label className="review-check"><input type="checkbox" checked={!!verify[r.id]} onChange={e=>setVerify(v=>({...v,[r.id]:e.target.checked}))}/> I checked the location claim and approve it for geographic rankings</label>
       <textarea value={notes[r.id]||""} onChange={e=>setNotes(v=>({...v,[r.id]:e.target.value}))} placeholder="Review notes / reason"/>
       <div className="action-row"><button disabled={busy===r.id} onClick={()=>decide(r,"approved")}>Approve record</button><button disabled={busy===r.id} onClick={()=>decide(r,"needs_human_review")}>Escalate</button><button disabled={busy===r.id} onClick={()=>decide(r,"rejected")}>Reject</button></div>
-    </article>)}
+    </article>})}
   </main>;
 }
