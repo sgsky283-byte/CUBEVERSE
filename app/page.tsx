@@ -17,10 +17,11 @@ const events = [
 ];
 
 function CubeMark({large=false}:{large?:boolean}) {
+  const stickers = Array.from({length:9},(_,i)=><i key={i}/>);
   return <div className={large?"cube-mark cube-mark-large":"cube-mark"} aria-hidden="true">
-    <span className="cube-face face-front"><i/><i/><i/><i/><i/><i/><i/><i/><i/></span>
-    <span className="cube-face face-right"><i/><i/><i/><i/><i/><i/><i/><i/><i/></span>
-    <span className="cube-face face-top"><i/><i/><i/><i/><i/><i/><i/><i/><i/></span>
+    <span className="cube-face face-front">{stickers}</span>
+    <span className="cube-face face-right">{stickers}</span>
+    <span className="cube-face face-top">{stickers}</span>
   </div>;
 }
 
