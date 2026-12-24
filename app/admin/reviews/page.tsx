@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import Link from "next/link";
 import {createClient} from "@/lib/supabase/client";
-type R={id:string;user_id:string;event_code:string;single_seconds:number|null;average_seconds:number|null;evidence_url:string;submitted_at:string;country_code:string|null;province:string|null;city:string|null;location_status:string;profiles:{username:string;display_name:string}|null};
+type R={id:string;user_id:string;event_code:string;single_seconds:number|null;average_seconds:number|null;evidence_url:string;submitted_at:string;country_code:string|null;province:string|null;city:string|null;location_status:string;profiles:{username:string;display_name:string}|{username:string;display_name:string}[]|null};
 export default function Reviews(){
   const [rows,setRows]=useState<R[]>([]),[msg,setMsg]=useState("Checking access…"),[notes,setNotes]=useState<Record<string,string>>({}),[verify,setVerify]=useState<Record<string,boolean>>({}),[ok,setOk]=useState(false),[busy,setBusy]=useState<string|null>(null);
   async function load(){
