@@ -3,14 +3,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowUpRight, ChevronRight, Globe2, Menu, Search,
-  Sparkles, Trophy, Users, X, Play, Clock3, CalendarDays,
+  ArrowUpRight, Globe2, Menu, Search,
+  Sparkles, Trophy, Users, X, Play, CalendarDays,
   Layers3, Github, ShieldCheck
 } from "lucide-react";
 
 type CubingRecord = { rank:number; name:string; country:string; event:string; average:string; single:string; verified:boolean; trend:string };
 type WcaHomeItem={personId:string;name:string;country:string;best:number};
-type WcaHomeResponse={items:WcaHomeItem[];exportDate:string|null};
 
 const events = [
   {tag:"ONLINE · OPEN",name:"CUBEVERSE Global Open",date:"SCHEDULE TO BE ANNOUNCED",desc:"Your next solve could put you on the map.",mode:"Online",icon:"🌐"},
