@@ -94,7 +94,7 @@ export default function LoginPage() {
           <div className="auth-orbit auth-orbit-one"/><div className="auth-orbit auth-orbit-two"/><div className="auth-orbit auth-orbit-three"/>
           <div className="auth-cube"><div className="auth-cube-face auth-cube-front">{Array.from({length:9},(_,i)=><i key={i}/>)}</div><div className="auth-cube-face auth-cube-side">{Array.from({length:9},(_,i)=><i key={i}/>)}</div><div className="auth-cube-face auth-cube-top">{Array.from({length:9},(_,i)=><i key={i}/>)}</div></div>
           <span className="auth-cube-caption">YOUR JOURNEY. YOUR RECORD.</span>
-          <span className="auth-cube-coordinate">35° 41' 00.0&quot; N · CUBING SPACE</span>
+          <span className="auth-cube-coordinate">35° 41′ 00.0″ N · CUBING SPACE</span>
         </div>
         <div className="auth-perks"><div><Zap size={16}/><span><b>COMPETE</b><small>Challenge your limits</small></span></div><div><Sparkles size={16}/><span><b>PROGRESS</b><small>Track every milestone</small></span></div><div><ShieldCheck size={16}/><span><b>YOUR PROFILE</b><small>One home for your cubing</small></span></div></div>
       </section>
