@@ -12,16 +12,16 @@ export default function Events(){
     if(error){setMsg(error.message);return;}
     const cards=await Promise.all((data||[]).map(async(e:E)=>{
       const [count,rounds]=await Promise.all([
-        s.rpc("get_competition_registration_count",{p_competition_id:e.id}),
+        s.from("competition_stats").select("registration_count").eq("event_id",e.id).maybeSingle(),
         s.from("event_rounds").select("id,event_id,round_number,name,event_code,status,starts_at").eq("event_id",e.id).order("round_number")
       ]);
-      return {...e,registered:count.data||0,rounds:(rounds.data||[]) as Round[]};
+      return {...e,registered:count.data?.registration_count||0,rounds:(rounds.data||[]) as Round[]};
     }));
     setItems(cards);setMsg(cards.length?"":"No published competitions yet.");
   }
   useEffect(()=>{load()},[]);
   async function join(id:string){setBusy(id);const s=createClient();const {data:{user}}=await s.auth.getUser();if(!user){location.href="/login";return;}
-    const {error}=await s.rpc("register_for_competition",{p_competition_id:id});setMsg(error?.message||"Registration confirmed.");await load();setBusy(null);
+    const {error}=await s.from("competition_registrations").insert({competition_id:id,user_id:user.id});setMsg(error?.message||"Registration confirmed.");await load();setBusy(null);
   }
   return <main className="platform-page"><Link href="/portal">← Platform</Link><div className="eyebrow">COMPETE WITH THE WORLD</div><h1>Competitions</h1><p>Independent CUBEVERSE competitions. Official WCA competitions remain managed by WCA.</p>
     {items.map(e=>{const full=e.registration_capacity!==null&&e.registered>=e.registration_capacity;const expired=!!e.registration_deadline&&new Date(e.registration_deadline).getTime()<=Date.now();return <article className="platform-card" key={e.id}>
