@@ -266,3 +266,38 @@ main>*{position:relative;z-index:1}
 @media(max-width:760px){.quick-match-layout{grid-template-columns:1fr}.quick-match-side{order:2}.quick-match-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.competition-mode-tabs{display:grid;width:100%;grid-template-columns:1fr}.competition-mode-tab{width:100%}.quick-match-your-score small{width:100%;margin-left:0}.quick-match-rules>div{flex:1;min-width:80px}.quick-match-history-row{grid-template-columns:43px minmax(0,1fr) auto}.quick-match-hero h2{letter-spacing:-.8px}}
 @media(prefers-reduced-motion:reduce){.quick-match-pulse{animation:none}}
+
+
+/* Real 3x3 Rubik cube: standard color scheme and layered sticker depth */
+.cube-mark{transform-style:preserve-3d;will-change:transform}
+.cube-face{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));background:#090b12;padding:3px;gap:2px;border:2px solid #05070d;border-radius:7px;backface-visibility:visible}
+.cube-face i{display:block;min-width:0;min-height:0;border-radius:3px;border:1px solid rgba(0,0,0,.32);box-shadow:inset 0 1px 2px rgba(255,255,255,.28),0 1px 2px rgba(0,0,0,.32)}
+.cube-mark .face-front i{background:linear-gradient(145deg,#35e58b,#079b56 70%,#04733f)}
+.cube-mark .face-right i{background:linear-gradient(145deg,#ff7777,#e21d37 70%,#a90c27)}
+.cube-mark .face-top i{background:linear-gradient(145deg,#fff,#e9edf4 72%,#cbd3df)}
+.cube-mark-large .cube-face{border:5px solid #080b12;padding:5px;gap:5px;border-radius:13px;background:#080b12;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 15px 35px rgba(0,0,0,.42)}
+.cube-mark-large .cube-face i{border-radius:8px;border:1px solid rgba(0,0,0,.35);box-shadow:inset 0 2px 4px rgba(255,255,255,.38),inset 0 -3px 5px rgba(0,0,0,.16),0 2px 5px rgba(0,0,0,.34)}
+.cube-mark-large .face-front i{background:linear-gradient(145deg,#50f0a0 0%,#08b96a 65%,#07874d 100%)}
+.cube-mark-large .face-right i{background:linear-gradient(145deg,#ff8585 0%,#ed263f 65%,#b70c2a 100%)}
+.cube-mark-large .face-top i{background:linear-gradient(145deg,#fff 0%,#f0f3f8 65%,#cbd4e2 100%)}
+.hero-cube-wrap .cube-mark-large{animation:cube3DTumble 18s ease-in-out infinite;transform-origin:50% 50%}
+.hero-cube-wrap{filter:drop-shadow(0 28px 34px rgba(0,0,0,.72)) drop-shadow(0 0 38px rgba(63,157,255,.28))}
+.feature-art .cube-mark-large{animation:featureCubeFloat 7s ease-in-out infinite;filter:drop-shadow(0 24px 24px rgba(0,0,0,.6)) drop-shadow(0 0 25px rgba(65,147,255,.25))}
+.feature-ring{animation:ringPulse 5s ease-in-out infinite}
+.hero-art:before{content:"";position:absolute;width:310px;height:310px;border-radius:50%;border:1px solid rgba(89,181,255,.16);box-shadow:0 0 55px rgba(46,137,255,.12),inset 0 0 55px rgba(46,137,255,.08);animation:heroCorePulse 4.5s ease-in-out infinite}
+.hero-art:after{content:"";position:absolute;width:460px;height:460px;border-radius:50%;border:1px dashed rgba(139,122,255,.18);animation:orbitSpin 65s linear infinite}
+.hero-hud{position:absolute;z-index:4;right:2%;bottom:16%;display:grid;gap:5px;padding:13px 16px;border:1px solid rgba(115,186,255,.28);border-radius:8px;background:rgba(5,13,31,.76);box-shadow:0 10px 40px rgba(0,0,0,.28),0 0 28px rgba(47,136,255,.12);backdrop-filter:blur(12px);font:600 8px 'Space Grotesk';letter-spacing:1.2px;color:#75c5ff}
+.hero-hud b{font-size:10px;color:#e8f5ff}
+.hero-hud small{font-size:7px;color:#899fbe}
+.planet{animation:planetPulse 3.5s ease-in-out infinite alternate}
+.planet-b{animation-delay:-1.7s}
+.art-label{z-index:3;text-shadow:0 0 14px rgba(92,167,255,.35)}
+.floating-chip{animation:chipFloat 5s ease-in-out infinite}
+.chip-two{animation-delay:-2.5s}
+@keyframes cube3DTumble{0%,100%{transform:rotateX(-27deg) rotateY(38deg) scale(1.65)}25%{transform:rotateX(-12deg) rotateY(128deg) scale(1.65)}50%{transform:rotateX(22deg) rotateY(218deg) scale(1.65)}75%{transform:rotateX(-8deg) rotateY(308deg) scale(1.65)}}
+@keyframes featureCubeFloat{0%,100%{transform:rotateX(-27deg) rotateY(38deg) scale(1.15) translateY(0)}50%{transform:rotateX(-18deg) rotateY(218deg) scale(1.15) translateY(-13px)}}
+@keyframes heroCorePulse{0%,100%{transform:scale(.88);opacity:.28}50%{transform:scale(1.08);opacity:.7}}
+@keyframes planetPulse{from{transform:scale(.75);filter:brightness(.85)}to{transform:scale(1.35);filter:brightness(1.5)}}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:650px){.hero-hud{right:-2%;bottom:8%;transform:scale(.82);transform-origin:right bottom}.hero-art:after{width:350px;height:350px}.hero-art:before{width:250px;height:250px}}
+@media(prefers-reduced-motion:reduce){.hero-cube-wrap .cube-mark-large,.feature-art .cube-mark-large,.feature-ring,.hero-art:before,.hero-art:after,.planet,.floating-chip{animation:none!important}}
