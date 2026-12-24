@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight, ChevronRight, Globe2, Menu, Search,
@@ -9,13 +9,8 @@ import {
 } from "lucide-react";
 
 type CubingRecord = { rank:number; name:string; country:string; event:string; average:string; single:string; verified:boolean; trend:string };
-const records: CubingRecord[] = [
-  {rank:1,name:"Nova Solver",country:"USA",event:"3×3×3",average:"5.42",single:"4.81",verified:false,trend:"—"},
-  {rank:2,name:"Orbit Cuber",country:"JPN",event:"3×3×3",average:"6.18",single:"5.37",verified:false,trend:"—"},
-  {rank:3,name:"CubePilot",country:"DEU",event:"3×3×3",average:"7.03",single:"6.21",verified:false,trend:"—"},
-  {rank:4,name:"SpeedNova",country:"BRA",event:"3×3×3",average:"8.26",single:"7.11",verified:false,trend:"—"},
-  {rank:5,name:"Guest Cuber",country:"CAN",event:"3×3×3",average:"9.14",single:"8.02",verified:false,trend:"—"},
-];
+type WcaHomeItem={personId:string;name:string;country:string;best:number};
+type WcaHomeResponse={items:WcaHomeItem[];exportDate:string|null};
 
 const events = [
   {tag:"ONLINE · OPEN",name:"CUBEVERSE Global Open",date:"SCHEDULE TO BE ANNOUNCED",desc:"Your next solve could put you on the map.",mode:"Online",icon:"🌐"},
@@ -32,12 +27,16 @@ function CubeMark({large=false}:{large?:boolean}) {
 
 export default function Home() {
   const [tab,setTab] = useState("3×3×3");
+  const [records,setRecords] = useState<CubingRecord[]>([]);
+  const [recordsLoading,setRecordsLoading] = useState(true);
+  const [exportDate,setExportDate] = useState<string|null>(null);
   const [query,setQuery] = useState("");
   const [menu,setMenu] = useState(false);
   const [showSubmit,setShowSubmit] = useState(false);
   const [showAll,setShowAll] = useState(false);
   const starPoints=Array.from({length:54},(_,i)=>({left:(i*47+11)%100,top:(i*31+7)%100,delay:(i%9)*0.37,duration:2.4+(i%5)*0.65,size:i%11===0?2.4:1+(i%3)*0.35}));
-  const filtered = useMemo(()=>records.filter(r=>r.event===tab && (r.name.toLowerCase().includes(query.toLowerCase()) || r.country.toLowerCase().includes(query.toLowerCase()))),[tab,query]);
+  useEffect(()=>{let active=true;setRecordsLoading(true);const eventId=({"3×3×3":"333","2×2×2":"222","4×4×4":"444","OH":"333oh"} as Record<string,string>)[tab]||"333";Promise.all([fetch("/api/wca/rankings?event="+eventId+"&kind=average&region=world").then(r=>r.json()),fetch("/api/wca/rankings?event="+eventId+"&kind=single&region=world").then(r=>r.json())]).then(([avg,single])=>{if(!active)return;if(avg.error||single.error)throw new Error(avg.error||single.error);const singles=new Map<string,WcaHomeItem>((single.items||[]).map((x:WcaHomeItem)=>[x.personId,x]));setRecords((avg.items||[]).slice(0,5).map((x:WcaHomeItem,i:number)=>({rank:i+1,name:x.name,country:x.country||"—",event:tab,average:(x.best/100).toFixed(2),single:singles.has(x.personId)?(singles.get(x.personId)!.best/100).toFixed(2):"—",verified:true,trend:"WCA"})));setExportDate(avg.exportDate||null);}).catch(()=>{if(active)setRecords([])}).finally(()=>{if(active)setRecordsLoading(false)});return()=>{active=false};},[tab]);
+  const filtered = useMemo(()=>records.filter(r=>r.event===tab && (r.name.toLowerCase().includes(query.toLowerCase()) || r.country.toLowerCase().includes(query.toLowerCase()))),[records,tab,query]);
   return <main>
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/><div className="cosmic-particles" aria-hidden="true">{starPoints.map((s,i)=><motion.i key={i} style={{left:s.left+"%",top:s.top+"%",width:s.size,height:s.size}} animate={{opacity:[.12,.95,.18],scale:[.7,1.45,.7]}} transition={{duration:s.duration,delay:s.delay,repeat:Infinity,ease:"easeInOut"}}/>)}</div><motion.div className="cosmic-meteor" aria-hidden="true" initial={{opacity:0,x:0,y:0}} animate={{opacity:[0,.9,0],x:[0,-260],y:[0,170]}} transition={{duration:2.8,repeat:Infinity,repeatDelay:8,ease:"linear"}}/>
     <header className="topbar">
@@ -67,8 +66,8 @@ export default function Home() {
       <div className="rank-card">
         <div className="rank-toolbar"><div className="tabs">{["3×3×3","2×2×2","4×4×4","OH"].map(t=><button key={t} className={tab===t?"tab active":"tab"} onClick={()=>setTab(t)}>{t}</button>)}</div><label className="searchbox"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find a cuber..."/></label></div>
         <div className="table-head"><span>RANK / CUBER</span><span>COUNTRY</span><span>AVERAGE</span><span>SINGLE</span><span>STATUS</span></div>
-        {filtered.length ? filtered.slice(0,showAll?10:5).map((r,i)=><div className="rank-row" key={r.name}><div className="rank-person"><b className={i===0?"gold-rank":""}>{r.rank.toString().padStart(2,"0")}</b><span className="person-avatar">{r.name.split(" ").map(s=>s[0]).join("").slice(0,2)}</span><strong>{r.name}</strong></div><span className="country">{r.country}</span><strong className="time">{r.average}</strong><span className="time muted-time">{r.single}</span><span className={r.verified?"status verified":"status pending"}>{r.verified?<ShieldCheck size={13}/>:<Clock3 size={13}/>} {r.verified?"VERIFIED":"SAMPLE DATA"}</span></div>):<div className="empty-state">No matching cubers in this sample.</div>}
-        <div className="rank-footer"><span>Sample preview · Not an official live ranking</span><button onClick={()=>setShowAll(!showAll)}>{showAll?"Show less":"View leaderboard"} <ChevronRight size={15}/></button></div>
+        {recordsLoading?<div className="empty-state">Loading verified WCA results…</div>:filtered.length ? filtered.slice(0,showAll?10:5).map((r,i)=><div className="rank-row" key={r.name}><div className="rank-person"><b className={i===0?"gold-rank":""}>{r.rank.toString().padStart(2,"0")}</b><span className="person-avatar">{r.name.split(" ").map(s=>s[0]).join("").slice(0,2)}</span><strong>{r.name}</strong></div><span className="country">{r.country}</span><strong className="time">{r.average}</strong><span className="time muted-time">{r.single}</span><span className="status verified"><ShieldCheck size={13}/> WCA DATA</span></div>):<div className="empty-state">WCA results are temporarily unavailable for this event.</div>}
+        <div className="rank-footer"><span>Official WCA data · Daily dataset {exportDate?new Date(exportDate).toLocaleDateString():"date unavailable"}</span><a href={"https://www.worldcubeassociation.org/results/rankings/"+({"3×3×3":"333","2×2×2":"222","4×4×4":"444","OH":"333oh"} as Record<string,string>)[tab]+"/average"} target="_blank" rel="noreferrer">Verify at WCA ↗</a></div>
       </div>
     </motion.section>
 
