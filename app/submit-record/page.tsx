@@ -49,7 +49,7 @@ export default function Submit(){
         <label>Country code (ISO 3-letter)<input value={country} maxLength={3} onChange={e=>setCountry(e.target.value.toUpperCase())} placeholder="IRN"/></label>
         <label>Province / State<input value={province} onChange={e=>setProvince(e.target.value)} placeholder="e.g. Yazd"/></label>
         <label>City<input value={city} onChange={e=>setCity(e.target.value)} placeholder="e.g. Yazd"/></label>
-        <small>Location is not public or ranked until verified by a moderator.</small>
+        <small>Location is used for geographic rankings only after moderator verification.</small>
       </div>
       <label>Video evidence (MP4/WebM/MOV, max 50 MB)<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>setFile(e.target.files?.[0]||null)} required/></label>
       <button className="primary-btn" disabled={busy}>{busy?"Sending…":"Submit for review"}</button><p role="status">{msg}</p>
