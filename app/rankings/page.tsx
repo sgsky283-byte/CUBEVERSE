@@ -48,6 +48,7 @@ export default function Rankings(){
     }catch(error){if(live)setWcaError(error instanceof Error?error.message:"WCA data unavailable.");}
     finally{if(live)setWcaLoading(false);}
   })();return()=>{live=false};},[source,event,kind,wcaRegion,wcaCountry]);
+  const officialRankKey=wcaRegion==="world"?"world":wcaRegion==="country"?"country":"continent";
   const wcaUrl="https://www.worldcubeassociation.org/results/rankings/"+event+"/"+kind;
   return <main className="platform-page">
     <Link href="/portal">← Platform</Link><div className="eyebrow">GLOBAL SPEEDCUBING RESULTS</div><h1>Rankings</h1>
@@ -73,7 +74,7 @@ export default function Rankings(){
       {wcaLoading&&<p>Loading official rankings…</p>}
       {wcaError&&<p role="alert">{wcaError}</p>}
       {!wcaLoading&&wca?.items.map((r,i)=><article className="platform-card rank-line wca-rank-line" key={r.personId}>
-        <b>#{i+1}</b><div><strong>{r.name}</strong><small>{r.personId} · {r.country||"Country unavailable"}</small></div><strong>{wcaValue(r.best,event,kind)}</strong>
+        <b>#{r.rank?.[officialRankKey]??i+1}</b><div><strong>{r.name}</strong><small>{r.personId} · {r.country||"Country unavailable"}</small></div><strong>{wcaValue(r.best,event,kind)}</strong>
       </article>)}
       {!wcaLoading&&wca&&<div className="wca-source-note"><p>Showing {wca.items.length} of {wca.total.toLocaleString()} listed results.</p><p>Dataset export date: {wca.exportDate?new Date(wca.exportDate).toLocaleDateString():"Not supplied"}. Data is refreshed daily by the upstream API, not live during competitions.</p><a href={wcaUrl} target="_blank" rel="noreferrer">Verify on the official WCA website ↗</a></div>}
       <p className="wca-source-note">Source: WCA results dataset via a read-only API recommended by the WCA Software Team. CUBEVERSE is independent and is not an official WCA service.</p>
